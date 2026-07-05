@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aprende cuándo usar los auxiliares en oraciones y cuándo en preguntas">
+<title>Auxiliaries: Oraciones vs Preguntas 🔄 | English Adventure</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{animation:{'bounce-slow':'bounce 2s infinite','pop':'pop .3s ease-out','slide-up':'slideUp .4s ease-out','float':'float 3s ease-in-out infinite','wiggle':'wiggle .5s ease-in-out','slidein':'slidein .5s ease-out'},keyframes:{wiggle:{'0%,100%':{transform:'rotate(-2deg)'},'50%':{transform:'rotate(2deg)'}},pop:{'0%':{transform:'scale(.8)',opacity:0},'100%':{transform:'scale(1)',opacity:1}},slideUp:{'0%':{transform:'translateY(20px)',opacity:0},'100%':{transform:'translateY(0)',opacity:1}},slidein:{'0%':{transform:'translateX(-30px)',opacity:0},'100%':{transform:'translateX(0)',opacity:1}},float:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-10px)'}}}}}}
+</script>
+<style>
+  body{font-family:'Segoe UI',system-ui,sans-serif;}
+  .card-hover{transition:all .3s cubic-bezier(.4,0,.2,1);}.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.15);}
+  ::-webkit-scrollbar{width:10px;}::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:10px;}
+  .shake{animation:wiggle .4s;}
+  .aux-pill{transition:all .4s cubic-bezier(.4,0,.2,1);}
+  .sent-block{display:inline-flex;flex-direction:column;align-items:center;padding:.4rem .7rem;border-radius:.6rem;font-weight:700;margin:.15rem;}
+  .sent-label{font-size:.6rem;font-weight:600;opacity:.7;text-transform:uppercase;}
+</style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100 min-h-screen transition-colors">
+
+<!-- TOP BAR -->
+<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/80 dark:bg-gray-900/80 border-b border-amber-100 dark:border-gray-700 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="showView('dashboard')">
+      <span class="text-3xl animate-bounce-slow">🔄</span>
+      <h1 class="text-base md:text-xl font-extrabold bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">Auxiliares: Oraciones vs Preguntas</h1>
+    </div>
+    <div class="flex items-center gap-2 md:gap-3 text-sm font-semibold">
+      <div class="flex items-center gap-1 bg-orange-100 dark:bg-orange-900/40 text-orange-600 px-3 py-1.5 rounded-full">🔥 <span id="stat-streak">0</span></div>
+      <div class="flex items-center gap-1 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 px-3 py-1.5 rounded-full">⭐ <span id="stat-xp">0</span></div>
+      <button onclick="toggleSound()" id="soundBtn" class="w-9 h-9 rounded-full bg-amber-100 dark:bg-gray-700 flex items-center justify-center hover:scale-110 transition">🔊</button>
+      <button onclick="toggleDark()" class="w-9 h-9 rounded-full bg-amber-100 dark:bg-gray-700 flex items-center justify-center hover:scale-110 transition">🌙</button>
+    </div>
+  </div>
+  <div class="h-1.5 bg-amber-100 dark:bg-gray-700"><div id="levelBar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-500" style="width:0%"></div></div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 border-t border-amber-100 dark:border-gray-700 flex justify-around py-2">
+  <button onclick="showView('dashboard')" class="flex flex-col items-center text-xs gap-0.5 text-amber-600"><span class="text-xl">🏠</span>Inicio</button>
+  <button onclick="showView('compare')" class="flex flex-col items-center text-xs gap-0.5"><span class="text-xl">🔄</span>Comparar</button>
+  <button onclick="showView('visualizer')" class="flex flex-col items-center text-xs gap-0.5"><span class="text-xl">🔬</span>Visor</button>
+  <button onclick="showView('games')" class="flex flex-col items-center text-xs gap-0.5"><span class="text-xl">🎮</span>Práctica</button>
+  <button onclick="showView('profile')" class="flex flex-col items-center text-xs gap-0.5"><span class="text-xl">👤</span>Perfil</button>
+</nav>
+
+<div class="max-w-7xl mx-auto flex gap-6 px-4 py-6 pb-24 md:pb-6">
+  <!-- SIDEBAR -->
+  <aside class="hidden md:flex flex-col gap-1 w-56 sticky top-24 self-start bg-white dark:bg-gray-800 rounded-2xl p-3 shadow-lg h-fit">
+    <button onclick="showView('dashboard')" class="sidebtn active">🏠 Dashboard</button>
+    <button onclick="showView('rule')" class="sidebtn">💡 La Regla Clave</button>
+    <button onclick="showView('compare')" class="sidebtn">🔄 Oración vs Pregunta</button>
+    <button onclick="showView('visualizer')" class="sidebtn">🔬 Visor de Estructura</button>
+    <button onclick="showView('games')" class="sidebtn">🎮 Práctica</button>
+    <button onclick="showView('quiz')" class="sidebtn">✅ Evaluación</button>
+    <button onclick="showView('achievements')" class="sidebtn">🏆 Logros</button>
+    <button onclick="showView('profile')" class="sidebtn">👤 Mi Perfil</button>
+    <div class="mt-4 p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white text-center">
+      <div class="text-xs opacity-90">Nivel</div><div id="sideLevel" class="text-2xl font-extrabold">1</div><div id="sideLevelName" class="text-xs">Principiante</div>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="view-dashboard" class="view space-y-6 animate-slide-up">
+      <div class="bg-gradient-to-r from-amber-600 to-orange-500 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden">
+        <div class="absolute right-4 bottom-0 text-8xl opacity-20 animate-float">🔄</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-1">Oración 🆚 Pregunta, <span id="welcomeName">Explorador</span>!</h2>
+        <p class="opacity-90 mb-4">Aprende <b>dónde va</b> el auxiliar según el tipo de frase</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="showView('rule')" class="bg-white text-amber-600 font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition shadow-lg">💡 La regla clave</button>
+          <button onclick="showView('compare')" class="bg-amber-800/40 backdrop-blur border border-white/30 font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition">🔄 Ver comparación</button>
+        </div>
+      </div>
+      <!-- resumen visual rápido -->
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow border-t-4 border-emerald-400">
+          <h3 class="font-bold text-emerald-600 flex items-center gap-2 mb-3">📝 En ORACIONES</h3>
+          <p class="text-sm text-gray-500 mb-2">El auxiliar va <b>DESPUÉS</b> del sujeto (o desaparece en afirmativo).</p>
+          <div class="bg-emerald-50 dark:bg-emerald-900/30 rounded-xl p-3 text-center font-bold">Sujeto → <span class="text-emerald-600">auxiliar</span> → verbo</div>
+          <p class="text-center mt-2 text-lg font-bold">She <span class="text-emerald-600">doesn't</span> work.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow border-t-4 border-blue-400">
+          <h3 class="font-bold text-blue-600 flex items-center gap-2 mb-3">❓ En PREGUNTAS</h3>
+          <p class="text-sm text-gray-500 mb-2">El auxiliar salta al <b>PRINCIPIO</b>, antes del sujeto.</p>
+          <div class="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-3 text-center font-bold"><span class="text-blue-600">auxiliar</span> → Sujeto → verbo</div>
+          <p class="text-center mt-2 text-lg font-bold"><span class="text-blue-600">Does</span> she work?</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 card-hover shadow"><div class="text-3xl mb-1">🔥</div><div id="dashStreak" class="text-2xl font-extrabold text-orange-500">0</div><div class="text-xs text-gray-500">Racha</div></div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 card-hover shadow"><div class="text-3xl mb-1">🎯</div><div id="dashDone" class="text-2xl font-extrabold text-green-500">0</div><div class="text-xs text-gray-500">Aciertos</div></div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 card-hover shadow"><div class="text-3xl mb-1">⭐</div><div id="dashXp" class="text-2xl font-extrabold text-yellow-500">0</div><div class="text-xs text-gray-500">XP</div></div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 card-hover shadow"><div class="text-3xl mb-1">🏅</div><div id="dashBadges" class="text-2xl font-extrabold text-amber-500">0</div><div class="text-xs text-gray-500">Insignias</div></div>
+      </div>
+    </section>
+
+    <!-- ===== RULE ===== -->
+    <section id="view-rule" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">💡 La Regla Clave</h2>
+      <div id="ruleContent" class="space-y-5"></div>
+    </section>
+
+    <!-- ===== COMPARE ===== -->
+    <section id="view-compare" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">🔄 Oración vs Pregunta (lado a lado)</h2>
+      <p class="text-gray-500">Elige un auxiliar y mira cómo cambia entre oración afirmativa, negativa y pregunta.</p>
+      <div id="compareTabs" class="flex flex-wrap gap-2"></div>
+      <div id="compareContent"></div>
+    </section>
+
+    <!-- ===== VISUALIZER ===== -->
+    <section id="view-visualizer" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">🔬 Visor de Estructura</h2>
+      <p class="text-gray-500">Escribe/elige una oración afirmativa y observa cómo el auxiliar <b>se mueve</b> para formar la negativa y la pregunta.</p>
+      <div id="visualizerArea" class="bg-white dark:bg-gray-800 rounded-2xl p-5 md:p-7 shadow"></div>
+    </section>
+
+    <!-- ===== GAMES ===== -->
+    <section id="view-games" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">🎮 Práctica</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div onclick="gameSort()" class="game-card bg-gradient-to-br from-amber-400 to-orange-500">📂<span>¿Oración o Pregunta?</span></div>
+        <div onclick="gameToQuestion()" class="game-card bg-gradient-to-br from-blue-400 to-blue-600">❓<span>Convierte en Pregunta</span></div>
+        <div onclick="gameToSentence()" class="game-card bg-gradient-to-br from-emerald-400 to-teal-600">📝<span>Convierte en Oración</span></div>
+        <div onclick="gamePosition()" class="game-card bg-gradient-to-br from-purple-400 to-violet-600">📍<span>¿Dónde va el auxiliar?</span></div>
+        <div onclick="gameError()" class="game-card bg-gradient-to-br from-rose-400 to-rose-600">🔍<span>Caza el error</span></div>
+        <div onclick="gameSpeed()" class="game-card bg-gradient-to-br from-red-400 to-red-600">⚡<span>Velocidad</span></div>
+      </div>
+      <div id="gameArea" class="mt-4"></div>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <section id="view-quiz" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">✅ Evaluación</h2>
+      <div id="quizArea"></div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section id="view-achievements" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">🏆 Logros</h2>
+      <div id="achievementsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section id="view-profile" class="view hidden space-y-5 animate-slide-up">
+      <h2 class="text-2xl font-extrabold">👤 Mi Perfil</h2>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow flex flex-col sm:flex-row items-center gap-6">
+        <div class="text-7xl bg-amber-100 dark:bg-gray-700 rounded-full w-28 h-28 flex items-center justify-center" id="avatarDisplay">🦉</div>
+        <div class="flex-1 text-center sm:text-left">
+          <input id="nameInput" onchange="saveName()" class="text-xl font-bold bg-transparent border-b-2 border-amber-300 outline-none focus:border-amber-600" placeholder="Tu nombre">
+          <div id="profileLevelBadge" class="mt-2 inline-block bg-amber-100 dark:bg-amber-900/40 text-amber-600 px-3 py-1 rounded-full text-sm font-semibold">Nivel 1</div>
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div><div id="pXp" class="font-bold text-yellow-500">0</div><div class="text-xs text-gray-500">XP</div></div>
+            <div><div id="pDone" class="font-bold text-green-500">0</div><div class="text-xs text-gray-500">Aciertos</div></div>
+            <div><div id="pBadges" class="font-bold text-amber-500">0</div><div class="text-xs text-gray-500">Insignias</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow"><h4 class="font-bold mb-3">🎭 Avatar</h4><div class="flex flex-wrap gap-3" id="avatarPicker"></div></div>
+      <button onclick="resetProgress()" class="text-sm text-red-500 underline">Reiniciar progreso</button>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-gray-900 text-white px-5 py-3 rounded-xl shadow-2xl font-semibold opacity-0 pointer-events-none transition-all"></div>
+<div id="rewardModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 text-center max-w-sm w-full animate-pop">
+    <div id="rewardIcon" class="text-7xl mb-3 animate-bounce-slow">🎉</div>
+    <h3 id="rewardTitle" class="text-2xl font-extrabold mb-1">¡Excelente!</h3>
+    <p id="rewardText" class="text-gray-500 mb-5"></p>
+    <button onclick="closeReward()" class="bg-gradient-to-r from-amber-600 to-orange-500 text-white font-bold px-8 py-3 rounded-xl hover:scale-105 transition w-full">¡Continuar!</button>
+  </div>
+</div>
+
+<style>
+  .sidebtn{text-align:left;padding:.6rem .9rem;border-radius:.75rem;font-weight:600;font-size:.9rem;transition:all .2s;}
+  .sidebtn:hover{background:#fef3c7;}.dark .sidebtn:hover{background:#374151;}
+  .sidebtn.active{background:linear-gradient(to right,#f59e0b,#f97316);color:white;}
+  .game-card{cursor:pointer;color:white;border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-weight:700;font-size:2rem;transition:all .3s;box-shadow:0 8px 20px rgba(0,0,0,.1);}
+  .game-card span{font-size:.85rem;text-align:center;}.game-card:hover{transform:translateY(-6px) scale(1.03);}
+</style>
+
+<script>
+/* ============================================================
+   DATOS DE AUXILIARES (foco: posición oración vs pregunta)
+   ============================================================ */
+const AUX=[
+  {id:"dodoes",name:"DO / DOES",tense:"Presente Simple",emoji:"🏃",color:"from-amber-500 to-orange-500",
+   use:"Acciones y rutinas (work, play, eat, study...)",
+   sentence:{aff:{parts:["She","works","every day."],note:"En afirmativo NO aparece do/does. Solo se agrega -s (works)."},
+             neg:{parts:["She","doesn't","work","every day."],aux:1,note:"El auxiliar 'doesn't' aparece DESPUÉS del sujeto. El verbo pierde la -s."}},
+   question:{parts:["Does","she","work","every day?"],aux:0,note:"El auxiliar 'Does' salta al PRINCIPIO, antes del sujeto. Verbo sin -s."},
+   short:"Yes, she does. / No, she doesn't."},
+  {id:"be",name:"BE (am/is/are)",tense:"Estados / Continuo",emoji:"😊",color:"from-blue-500 to-cyan-500",
+   use:"Estados (ser/estar): happy, tired, a doctor, at home",
+   sentence:{aff:{parts:["He","is","happy."],aux:1,note:"BE es su propio auxiliar: aparece DESPUÉS del sujeto también en afirmativo."},
+             neg:{parts:["He","isn't","happy."],aux:1,note:"Se niega agregando 'not': is + not = isn't. Sigue después del sujeto."}},
+   question:{parts:["Is","he","happy?"],aux:0,note:"BE salta al PRINCIPIO. ¡No se usa do/does con be!"},
+   short:"Yes, he is. / No, he isn't."},
+  {id:"can",name:"CAN",tense:"Habilidad / Permiso",emoji:"💪",color:"from-emerald-500 to-teal-500",
+   use:"Poder / saber hacer algo: swim, drive, help, dance",
+   sentence:{aff:{parts:["She","can","swim."],aux:1,note:"'can' va DESPUÉS del sujeto. El verbo va en forma base (swim)."},
+             neg:{parts:["She","can't","swim."],aux:1,note:"Negativo: can't (cannot). Sigue después del sujeto."}},
+   question:{parts:["Can","she","swim?"],aux:0,note:"'Can' salta al PRINCIPIO. ¡No se usa do/does!"},
+   short:"Yes, she can. / No, she can't."},
+  {id:"will",name:"WILL",tense:"Futuro",emoji:"🔮",color:"from-purple-500 to-violet-500",
+   use:"Acciones futuras: travel, call, go, come",
+   sentence:{aff:{parts:["They","will","travel."],aux:1,note:"'will' va DESPUÉS del sujeto para todos por igual."},
+             neg:{parts:["They","won't","travel."],aux:1,note:"Negativo: won't (will not). Después del sujeto."}},
+   question:{parts:["Will","they","travel?"],aux:0,note:"'Will' salta al PRINCIPIO de la pregunta."},
+   short:"Yes, they will. / No, they won't."},
+  {id:"have",name:"HAVE / HAS",tense:"Presente Perfecto",emoji:"✅",color:"from-rose-500 to-pink-500",
+   use:"Experiencias/acciones completadas: finished, seen, done",
+   sentence:{aff:{parts:["She","has","finished."],aux:1,note:"'has' va DESPUÉS del sujeto. Le sigue el participio (finished)."},
+             neg:{parts:["She","hasn't","finished."],aux:1,note:"Negativo: hasn't (has not). Después del sujeto."}},
+   question:{parts:["Has","she","finished?"],aux:0,note:"'Has' salta al PRINCIPIO de la pregunta."},
+   short:"Yes, she has. / No, she hasn't."},
+];
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+let S=JSON.parse(localStorage.getItem('auxq_state')||'null')||{name:"Explorador",avatar:"🦉",xp:0,streak:1,lastDay:new Date().toDateString(),done:0,badges:[],dailyXp:0};
+function save(){localStorage.setItem('auxq_state',JSON.stringify(S));refreshUI();}
+(function(){const t=new Date().toDateString();if(S.lastDay!==t){const d=(new Date(t)-new Date(S.lastDay))/86400000;if(d===1)S.streak++;else if(d>1)S.streak=1;S.lastDay=t;S.dailyXp=0;save();}})();
+const LEVELS=[[0,"Principiante","🥚"],[80,"Aprendiz","🐣"],[200,"Practicante","🐥"],[400,"Competente","🦜"],[700,"Avanzado","🦉"],[1100,"Maestro","🦅"]];
+function getLevel(){let l=0;LEVELS.forEach((L,i)=>{if(S.xp>=L[0])l=i});return l;}
+function addXP(n){S.xp+=n;S.dailyXp+=n;playSound('xp');save();}
+function scoreOk(){S.done++;save();checkBadges();}
+
+let soundOn=true;
+function playSound(t){if(!soundOn)return;try{const c=new(window.AudioContext||webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);const f={correct:[523,659,784],wrong:[200,150],xp:[660,880],move:[440,550]}[t]||[440];o.frequency.value=f[0];g.gain.value=.08;o.start();f.forEach((fr,i)=>o.frequency.setValueAtTime(fr,c.currentTime+i*.1));g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);o.stop(c.currentTime+.35);}catch(e){}}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊':'🔇';}
+function toggleDark(){document.documentElement.classList.toggle('dark');localStorage.setItem('auxq_dark',document.documentElement.classList.contains('dark'));}
+if(localStorage.getItem('auxq_dark')==='true')document.documentElement.classList.add('dark');
+function speak(t){if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);}}
+function showView(v){document.querySelectorAll('.view').forEach(e=>e.classList.add('hidden'));document.getElementById('view-'+v)?.classList.remove('hidden');document.querySelectorAll('.sidebtn').forEach(b=>b.classList.remove('active'));event?.target?.closest?.('.sidebtn')?.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(v==='rule')renderRule();if(v==='compare')renderCompare();if(v==='visualizer')renderVisualizer();if(v==='achievements')renderAchievements();if(v==='profile')renderProfile();if(v==='dashboard')renderDashboard();if(v==='quiz')renderQuizHub();}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;t.style.transform='translate(-50%,-6px)';setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,0)';},2200);}
+function reward(i,ti,tx){document.getElementById('rewardIcon').textContent=i;document.getElementById('rewardTitle').textContent=ti;document.getElementById('rewardText').textContent=tx;const m=document.getElementById('rewardModal');m.classList.remove('hidden');m.classList.add('flex');playSound('correct');}
+function closeReward(){const m=document.getElementById('rewardModal');m.classList.add('hidden');m.classList.remove('flex');}
+function refreshUI(){document.getElementById('stat-xp').textContent=S.xp;document.getElementById('stat-streak').textContent=S.streak;const l=getLevel();const cur=LEVELS[l][0],nx=LEVELS[l+1]?LEVELS[l+1][0]:cur+400;document.getElementById('levelBar').style.width=Math.min(100,((S.xp-cur)/(nx-cur))*100)+'%';document.getElementById('sideLevel').textContent=l+1;document.getElementById('sideLevelName').textContent=LEVELS[l][1];}
+function renderDashboard(){document.getElementById('welcomeName').textContent=S.name;document.getElementById('dashStreak').textContent=S.streak;document.getElementById('dashDone').textContent=S.done;document.getElementById('dashXp').textContent=S.xp;document.getElementById('dashBadges').textContent=S.badges.length;refreshUI();}
+
+/* ============================================================
+   REGLA CLAVE
+   ============================================================ */
+function renderRule(){
+  document.getElementById('ruleContent').innerHTML=`
+  <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow">
+    <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center gap-3"><span class="text-3xl">🔑</span><h3 class="font-bold text-lg">La única regla que debes recordar</h3></div>
+    <div class="p-5 space-y-3">
+      <p class="text-lg">El auxiliar <b>cambia de lugar</b> según el tipo de frase:</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-emerald-50 dark:bg-emerald-900/30 rounded-xl p-4 border-2 border-emerald-300">
+          <div class="font-bold text-emerald-600 mb-2">📝 ORACIÓN (afirmar/negar)</div>
+          <div class="text-center text-lg font-bold">Sujeto ➡️ <span class="text-emerald-600">AUX</span> ➡️ verbo</div>
+          <p class="text-sm text-gray-500 mt-2">El auxiliar va <b>en el medio</b>, después del sujeto.</p>
+        </div>
+        <div class="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-4 border-2 border-blue-300">
+          <div class="font-bold text-blue-600 mb-2">❓ PREGUNTA</div>
+          <div class="text-center text-lg font-bold"><span class="text-blue-600">AUX</span> ➡️ Sujeto ➡️ verbo</div>
+          <p class="text-sm text-gray-500 mt-2">El auxiliar salta <b>al principio</b>, antes del sujeto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow">
+    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 text-white flex items-center gap-3"><span class="text-3xl">🎬</span><h3 class="font-bold text-lg">El auxiliar "salta" — ejemplo animado</h3></div>
+    <div class="p-5 text-center space-y-4">
+      <p class="text-sm text-gray-500">Observa cómo <b>Does</b> se mueve al frente para preguntar:</p>
+      <div id="jumpDemo" class="space-y-3"></div>
+      <button onclick="playJump()" class="bg-blue-500 text-white font-bold px-6 py-2.5 rounded-xl">▶️ Ver el salto</button>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow">
+    <div class="bg-gradient-to-r from-rose-500 to-red-500 p-4 text-white flex items-center gap-3"><span class="text-3xl">⚠️</span><h3 class="font-bold text-lg">3 errores que debes evitar</h3></div>
+    <div class="p-5 space-y-2 text-sm">
+      <div class="flex gap-2"><span>❌</span><span><s>Does she works?</s> → ✅ <b>Does she work?</b> (verbo sin -s en pregunta)</span></div>
+      <div class="flex gap-2"><span>❌</span><span><s>You are like it?</s> → ✅ <b>Do you like it?</b> (like es acción → do)</span></div>
+      <div class="flex gap-2"><span>❌</span><span><s>Is he can swim?</s> → ✅ <b>Can he swim?</b> (solo un auxiliar)</span></div>
+    </div>
+  </div>
+  <div class="text-center"><button onclick="showView('compare')" class="bg-gradient-to-r from-amber-600 to-orange-500 text-white font-bold px-6 py-3 rounded-xl">🔄 Ver comparación completa</button></div>`;
+  renderJumpStatic();
+}
+function renderJumpStatic(){document.getElementById('jumpDemo').innerHTML=`
+  <div class="sent-block bg-emerald-100 dark:bg-emerald-900/40"><span class="sent-label">oración</span>She works.</div>`;}
+function playJump(){
+  const d=document.getElementById('jumpDemo');
+  d.innerHTML=`<div class="animate-slidein"><div class="text-xs text-gray-400 mb-1">1️⃣ Oración afirmativa</div><div class="flex justify-center flex-wrap"><span class="sent-block bg-gray-100 dark:bg-gray-700">She</span><span class="sent-block bg-gray-100 dark:bg-gray-700">works.</span></div></div>`;
+  playSound('move');
+  setTimeout(()=>{d.innerHTML+=`<div class="animate-slidein"><div class="text-xs text-gray-400 mb-1 mt-2">2️⃣ Aparece el auxiliar (negativa)</div><div class="flex justify-center flex-wrap"><span class="sent-block bg-gray-100 dark:bg-gray-700">She</span><span class="sent-block bg-emerald-500 text-white">doesn't</span><span class="sent-block bg-gray-100 dark:bg-gray-700">work.</span></div></div>`;playSound('move');},700);
+  setTimeout(()=>{d.innerHTML+=`<div class="animate-slidein"><div class="text-xs text-gray-400 mb-1 mt-2">3️⃣ El auxiliar SALTA al frente (pregunta)</div><div class="flex justify-center flex-wrap"><span class="sent-block bg-blue-500 text-white animate-bounce-slow">Does</span><span class="sent-block bg-gray-100 dark:bg-gray-700">she</span><span class="sent-block bg-gray-100 dark:bg-gray-700">work?</span></div></div>`;playSound('correct');speak("She works. She doesn't work. Does she work?");},1400);
+}
+
+/* ============================================================
+   COMPARE (lado a lado por auxiliar)
+   ============================================================ */
+let compareIdx=0;
+function renderCompare(){
+  document.getElementById('compareTabs').innerHTML=AUX.map((a,i)=>`<button onclick="compareIdx=${i};renderCompare()" class="px-3 py-1.5 rounded-full text-sm font-semibold transition ${compareIdx===i?'bg-amber-600 text-white':'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300'}">${a.emoji} ${a.name}</button>`).join('');
+  const a=AUX[compareIdx];
+  function blocks(parts,auxIdx,color){return parts.map((p,i)=>`<span class="sent-block ${i===auxIdx?'bg-'+color+'-500 text-white ring-2 ring-'+color+'-300':'bg-gray-100 dark:bg-gray-700'}">${i===auxIdx?'<span class="sent-label">AUX</span>':''}${p}</span>`).join('');}
+  const negC=a.sentence.neg.aux!==undefined?a.sentence.neg.aux:-1;
+  const affC=a.sentence.aff.aux!==undefined?a.sentence.aff.aux:-1;
+  document.getElementById('compareContent').innerHTML=`
+  <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow mt-2">
+    <div class="bg-gradient-to-r ${a.color} p-4 text-white"><h3 class="font-bold text-lg">${a.emoji} ${a.name} <span class="text-sm opacity-80">· ${a.tense}</span></h3><p class="text-sm opacity-90">Se usa para: ${a.use}</p></div>
+    <div class="p-5 space-y-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <!-- ORACIONES -->
+        <div class="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-4 border-2 border-emerald-200 dark:border-emerald-800">
+          <div class="font-bold text-emerald-600 mb-3 flex items-center gap-2">📝 EN ORACIONES</div>
+          <div class="mb-3"><div class="text-xs text-gray-400 mb-1">✅ Afirmativa</div><div class="flex flex-wrap items-center">${blocks(a.sentence.aff.parts,affC,'emerald')}<button onclick="speak('${a.sentence.aff.parts.join(' ')}')" class="ml-1 text-sm">🔊</button></div><p class="text-xs text-gray-500 mt-1">${a.sentence.aff.note}</p></div>
+          <div><div class="text-xs text-gray-400 mb-1">🚫 Negativa</div><div class="flex flex-wrap items-center">${blocks(a.sentence.neg.parts,negC,'emerald')}<button onclick="speak('${a.sentence.neg.parts.join(' ')}')" class="ml-1 text-sm">🔊</button></div><p class="text-xs text-gray-500 mt-1">${a.sentence.neg.note}</p></div>
+        </div>
+        <!-- PREGUNTAS -->
+        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border-2 border-blue-200 dark:border-blue-800">
+          <div class="font-bold text-blue-600 mb-3 flex items-center gap-2">❓ EN PREGUNTAS</div>
+          <div class="mb-3"><div class="text-xs text-gray-400 mb-1">Pregunta Sí/No</div><div class="flex flex-wrap items-center">${blocks(a.question.parts,a.question.aux,'blue')}<button onclick="speak('${a.question.parts.join(' ')}')" class="ml-1 text-sm">🔊</button></div><p class="text-xs text-gray-500 mt-1">${a.question.note}</p></div>
+          <div><div class="text-xs text-gray-400 mb-1">💬 Respuesta corta</div><div class="bg-white dark:bg-gray-700 rounded-lg px-3 py-2 font-bold text-sm">${a.short}</div></div>
+        </div>
+      </div>
+      <div class="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-400 rounded-r-xl p-3 text-sm">
+        <b>🎯 Fíjate:</b> En la oración el auxiliar (${a.emoji}) va <b>después del sujeto</b>; en la pregunta salta <b>al principio</b>.
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VISUALIZER
+   ============================================================ */
+const VIS_SENTENCES=[
+  {aff:["She","works","here."],aux:"Does",neg:["doesn't","work"],type:"dodoes",subj:"she",verb:"work"},
+  {aff:["They","play","soccer."],aux:"Do",neg:["don't","play"],type:"dodoes",subj:"they",verb:"play"},
+  {aff:["He","is","tired."],aux:"Is",neg:["isn't"],type:"be",subj:"he",be:true},
+  {aff:["She","can","drive."],aux:"Can",neg:["can't","drive"],type:"can",subj:"she",verb:"drive"},
+  {aff:["We","will","travel."],aux:"Will",neg:["won't","travel"],type:"will",subj:"we",verb:"travel"},
+  {aff:["He","has","finished."],aux:"Has",neg:["hasn't","finished"],type:"have",subj:"he",verb:"finished"},
+];
+let visIdx=0;
+function renderVisualizer(){
+  const area=document.getElementById('visualizerArea');
+  area.innerHTML=`<div class="text-center">
+    <p class="text-sm text-gray-500 mb-3">Elige una oración afirmativa:</p>
+    <div class="flex flex-wrap gap-2 justify-center mb-5">${VIS_SENTENCES.map((s,i)=>`<button onclick="visIdx=${i};showVis()" class="px-3 py-2 rounded-xl font-semibold text-sm ${visIdx===i?'bg-amber-500 text-white':'bg-gray-100 dark:bg-gray-700'}">${s.aff.join(' ')}</button>`).join('')}</div>
+    <div id="visStage"></div>
+  </div>`;
+  showVis();
+}
+function showVis(){
+  const s=VIS_SENTENCES[visIdx];
+  const stage=document.getElementById('visStage');
+  // Actualizar botones activos
+  document.querySelectorAll('#visualizerArea > div > div button').forEach((b,i)=>{b.className=`px-3 py-2 rounded-xl font-semibold text-sm ${visIdx===i?'bg-amber-500 text-white':'bg-gray-100 dark:bg-gray-700'}`;});
+  const block=(txt,cls)=>`<span class="sent-block ${cls}">${txt}</span>`;
+  // afirmativa
+  let aff=s.aff.map((w,i)=>block(w,s.be&&i===1?'bg-amber-500 text-white':'bg-gray-100 dark:bg-gray-700')).join('');
+  // negativa
+  let negParts;
+  if(s.be){negParts=[s.aff[0],s.neg[0],...s.aff.slice(2)];}
+  else if(s.type==='dodoes'||s.type==='can'||s.type==='will'||s.type==='have'){negParts=[s.aff[0],s.neg[0],s.neg[1],...s.aff.slice(2)];}
+  let neg=negParts.map((w,i)=>block(w,i===1?'bg-emerald-500 text-white':'bg-gray-100 dark:bg-gray-700')).join('');
+  // pregunta
+  let queParts;
+  if(s.be){queParts=[s.aff[1].charAt(0).toUpperCase()+s.aff[1].slice(1),s.aff[0].toLowerCase(),...s.aff.slice(2)];queParts[queParts.length-1]=queParts[queParts.length-1].replace('.','?');}
+  else{queParts=[s.aux,s.subj,s.verb+'?'];}
+  let que=queParts.map((w,i)=>block(w,i===0?'bg-blue-500 text-white ring-2 ring-blue-300':'bg-gray-100 dark:bg-gray-700')).join('');
+
+  stage.innerHTML=`
+  <div class="space-y-4 max-w-lg mx-auto text-left">
+    <div class="bg-gray-50 dark:bg-gray-700/40 rounded-xl p-3"><div class="text-xs font-bold text-gray-400 mb-2">✅ AFIRMATIVA</div><div class="flex flex-wrap items-center">${aff}<button onclick="speak('${s.aff.join(' ')}')" class="ml-1">🔊</button></div></div>
+    <div class="text-center text-2xl">⬇️</div>
+    <div class="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3"><div class="text-xs font-bold text-emerald-500 mb-2">🚫 NEGATIVA · auxiliar DESPUÉS del sujeto</div><div class="flex flex-wrap items-center">${neg}<button onclick="speak('${negParts.join(' ')}')" class="ml-1">🔊</button></div></div>
+    <div class="text-center text-2xl">⬇️</div>
+    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-3"><div class="text-xs font-bold text-blue-500 mb-2">❓ PREGUNTA · auxiliar SALTA al PRINCIPIO</div><div class="flex flex-wrap items-center">${que}<button onclick="speak('${queParts.join(' ')}')" class="ml-1">🔊</button></div></div>
+    <div class="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-400 rounded-r-xl p-3 text-sm">💡 El auxiliar <b class="text-blue-500">${s.be?s.aff[1]:s.aux}</b> está <b>en el medio</b> en la oración y <b>al frente</b> en la pregunta.</div>
+  </div>`;
+}
+
+/* ============================================================
+   BANCOS DE PREGUNTAS
+   ============================================================ */
+const SORT_Q=[
+  {t:"Does she like coffee?",type:"q"},{t:"He doesn't play tennis.",type:"s"},
+  {t:"Are they at home?",type:"q"},{t:"I can swim well.",type:"s"},
+  {t:"Will you come tomorrow?",type:"q"},{t:"She isn't tired.",type:"s"},
+  {t:"Do we need water?",type:"q"},{t:"They don't work here.",type:"s"},
+  {t:"Has he finished?",type:"q"},{t:"We will travel soon.",type:"s"},
+];
+const TOQ_Q=[ // convertir oración → pregunta
+  {aff:"She works here.",q:"Does she work here?"},
+  {aff:"They play soccer.",q:"Do they play soccer?"},
+  {aff:"He is happy.",q:"Is he happy?"},
+  {aff:"You can swim.",q:"Can you swim?"},
+  {aff:"We will travel.",q:"Will we travel?"},
+  {aff:"She has finished.",q:"Has she finished?"},
+];
+const TOS_Q=[ // convertir pregunta → oración negativa
+  {q:"Does she work?",neg:"She doesn't work."},
+  {q:"Do they play?",neg:"They don't play."},
+  {q:"Is he happy?",neg:"He isn't happy."},
+  {q:"Can you swim?",neg:"You can't swim."},
+  {q:"Will we travel?",neg:"We won't travel."},
+  {q:"Has she finished?",neg:"She hasn't finished."},
+];
+const POS_Q=[ // dónde va el auxiliar
+  {sentence:"___ she work here?",type:"q",aux:"Does",note:"Pregunta → auxiliar al PRINCIPIO."},
+  {sentence:"She ___ work here.",type:"s",aux:"doesn't",note:"Oración → auxiliar DESPUÉS del sujeto."},
+  {sentence:"___ they happy?",type:"q",aux:"Are",note:"Pregunta con BE → al principio."},
+  {sentence:"He ___ swim.",type:"s",aux:"can't",note:"Oración → auxiliar en el medio."},
+  {sentence:"___ you come tomorrow?",type:"q",aux:"Will",note:"Pregunta de futuro → al principio."},
+  {sentence:"We ___ finished.",type:"s",aux:"haven't",note:"Oración → auxiliar después del sujeto."},
+];
+const ERR_Q=[
+  {wrong:"Does she works here?",right:"Does she work here?",why:"En pregunta el verbo va sin -s."},
+  {wrong:"She don't work.",right:"She doesn't work.",why:"Con 'she' se usa doesn't."},
+  {wrong:"Are you like it?",right:"Do you like it?",why:"'Like' es acción → Do, no Are."},
+  {wrong:"Do he can swim?",right:"Can he swim?",why:"Solo un auxiliar: usa Can."},
+  {wrong:"Is he happy?  → He is not not happy.",right:"He isn't happy.",why:"Un solo 'not'."},
+  {wrong:"Will you to come?",right:"Will you come?",why:"Después de will va el verbo base sin 'to'."},
+];
+
+/* ============================================================
+   GAMES
+   ============================================================ */
+function rnd(a,n){return[...a].sort(()=>Math.random()-.5).slice(0,n);}
+const GA=()=>document.getElementById('gameArea');
+
+// 1. ¿ORACIÓN O PREGUNTA?
+function gameSort(){const qs=rnd(SORT_Q,8);let i=0,sc=0;function q(){if(i>=qs.length){addXP(sc*3);reward('📂','¡Completado!',sc+'/'+qs.length+' · +'+(sc*3)+' XP');return;}const it=qs[i];GA().innerHTML=`<div class="max-w-md mx-auto"><p class="text-center text-sm text-gray-500 mb-2">${i+1}/${qs.length}</p><div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center"><p class="text-xl font-bold mb-5">"${it.t}"</p><p class="text-sm text-gray-500 mb-3">¿Es oración o pregunta?</p><div class="grid grid-cols-2 gap-3"><button onclick="window._so('s','${it.type}',this)" class="py-4 rounded-xl border-2 border-emerald-300 font-bold hover:bg-emerald-50 dark:hover:bg-emerald-900/30">📝 Oración</button><button onclick="window._so('q','${it.type}',this)" class="py-4 rounded-xl border-2 border-blue-300 font-bold hover:bg-blue-50 dark:hover:bg-blue-900/30">❓ Pregunta</button></div></div></div>`;window._so=(pick,ans,el)=>{const btns=GA().querySelectorAll('button');btns.forEach(b=>b.disabled=true);if(pick===ans){el.classList.add('!border-green-500','bg-green-100');sc++;playSound('correct');scoreOk();}else{el.classList.add('!border-red-500','bg-red-100','shake');playSound('wrong');}setTimeout(()=>{i++;q();},800);};}q();}
+
+// 2. CONVIERTE EN PREGUNTA
+function gameToQuestion(){const qs=rnd(TOQ_Q,6);let i=0,sc=0;function q(){if(i>=qs.length){addXP(sc*3);reward('❓','¡Completado!',sc+'/'+qs.length+' · +'+(sc*3)+' XP');return;}const it=qs[i];const wrong=it.q.replace(/^(Does|Do|Is|Are|Can|Will|Has|Have)\s/,'');const distractor=it.aff.replace('.','?');GA().innerHTML=`<div class="max-w-md mx-auto"><p class="text-center text-sm text-gray-500 mb-2">${i+1}/${qs.length}</p><div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center"><p class="text-sm text-gray-500 mb-1">Convierte en PREGUNTA:</p><p class="text-xl font-bold mb-4">"${it.aff}"</p><div class="grid gap-2">${rnd([it.q,distractor],2).map(o=>`<button onclick="window._tq('${o.replace(/'/g,"\\'")}','${it.q.replace(/'/g,"\\'")}',this)" class="py-3 px-3 rounded-xl border-2 border-blue-200 dark:border-gray-600 font-semibold hover:bg-blue-50 text-sm">${o}</button>`).join('')}</div></div></div>`;window._tq=(pick,a,el)=>{const btns=GA().querySelectorAll('button');btns.forEach(b=>b.disabled=true);if(pick===a){el.classList.add('!border-green-500','bg-green-100');sc++;playSound('correct');scoreOk();speak(a);}else{el.classList.add('!border-red-500','bg-red-100','shake');[...btns].forEach(b=>{if(b.textContent===it.q)b.classList.add('!border-green-500','bg-green-100');});playSound('wrong');}setTimeout(()=>{i++;q();},1200);};}q();}
+
+// 3. CONVIERTE EN ORACIÓN (negativa)
+function gameToSentence(){const qs=rnd(TOS_Q,6);let i=0,sc=0;function q(){if(i>=qs.length){addXP(sc*3);reward('📝','¡Completado!',sc+'/'+qs.length+' · +'+(sc*3)+' XP');return;}const it=qs[i];const distractor=it.q.replace('?','.');GA().innerHTML=`<div class="max-w-md mx-auto"><p class="text-center text-sm text-gray-500 mb-2">${i+1}/${qs.length}</p><div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center"><p class="text-sm text-gray-500 mb-1">Convierte en ORACIÓN NEGATIVA:</p><p class="text-xl font-bold mb-4">"${it.q}"</p><div class="grid gap-2">${rnd([it.neg,distractor],2).map(o=>`<button onclick="window._ts('${o.replace(/'/g,"\\'")}','${it.neg.replace(/'/g,"\\'")}',this)" class="py-3 px-3 rounded-xl border-2 border-emerald-200 dark:border-gray-600 font-semibold hover:bg-emerald-50 text-sm">${o}</button>`).join('')}</div></div></div>`;window._ts=(pick,a,el)=>{const btns=GA().querySelectorAll('button');btns.forEach(b=>b.disabled=true);if(pick===a){el.classList.add('!border-green-500','bg-green-100');sc++;playSound('correct');scoreOk();speak(a);}else{el.classList.add('!border-red-500','bg-red-100','shake');[...btns].forEach(b=>{if(b.textContent===it.neg)b.classList.add('!border-green-500','bg-green-100');});playSound('wrong');}setTimeout(()=>{i++;q();},1200);};}q();}
+
+// 4. ¿DÓNDE VA EL AUXILIAR?
+function gamePosition(){const qs=rnd(POS_Q,6);let i=0,sc=0;function q(){if(i>=qs.length){addXP(sc*3);reward('📍','¡Completado!',sc+'/'+qs.length+' · +'+(sc*3)+' XP');return;}const it=qs[i];const filled=it.sentence.replace('___',`<span class="bg-amber-200 dark:bg-amber-800 px-2 rounded">___</span>`);GA().innerHTML=`<div class="max-w-md mx-auto"><p class="text-center text-sm text-gray-500 mb-2">${i+1}/${qs.length}</p><div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center"><p class="text-lg mb-1">Completa: <b>${filled}</b></p><p class="text-xs mb-4 ${it.type==='q'?'text-blue-500':'text-emerald-500'} font-semibold">${it.type==='q'?'❓ Es una PREGUNTA':'📝 Es una ORACIÓN'}</p><div class="grid grid-cols-2 gap-2">${rnd([it.aux,pickWrong(it.aux)],2).map(o=>`<button onclick="window._po('${o}','${it.aux}',this)" class="py-3 rounded-xl border-2 border-purple-200 dark:border-gray-600 font-bold hover:bg-purple-50">${o}</button>`).join('')}</div><div id="whyBox" class="mt-3 text-sm hidden bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-2">💡 ${it.note}</div></div></div>`;window._po=(pick,a,el)=>{const btns=GA().querySelectorAll('button');btns.forEach(b=>b.disabled=true);document.getElementById('whyBox').classList.remove('hidden');if(pick===a){el.classList.add('!border-green-500','bg-green-100');sc++;playSound('correct');scoreOk();}else{el.classList.add('!border-red-500','bg-red-100','shake');[...btns].forEach(b=>{if(b.textContent===a)b.classList.add('!border-green-500','bg-green-100');});playSound('wrong');}setTimeout(()=>{i++;q();},1400);};}q();}
+function pickWrong(aux){const map={"Does":"doesn't","doesn't":"Does","Are":"aren't","can't":"Can","Will":"won't","haven't":"Have"};return map[aux]||"Do";}
+
+// 5. CAZA EL ERROR
+function gameError(){const qs=rnd(ERR_Q,6);let i=0,sc=0;function q(){if(i>=qs.length){addXP(sc*3);reward('🔍','¡Completado!',sc+'/'+qs.length+' · +'+(sc*3)+' XP');return;}const it=qs[i];GA().innerHTML=`<div class="max-w-md mx-auto"><p class="text-center text-sm text-gray-500 mb-2">${i+1}/${qs.length}</p><div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center"><p class="text-sm text-gray-500 mb-1">¿Cuál es la forma CORRECTA?</p><p class="text-red-400 line-through mb-4 text-sm">${it.wrong}</p><div class="grid gap-2">${rnd([it.right,it.wrong],2).map(o=>`<button onclick="window._er('${o.replace(/'/g,"\\'")}','${it.right.replace(/'/g,"\\'")}',this)" class="py-3 px-3 rounded-xl border-2 border-rose-200 dark:border-gray-600 font-semibold hover:bg-rose-50 text-sm">${o}</button>`).join('')}</div><div id="whyBox" class="mt-3 text-sm hidden bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-2">💡 ${it.why}</div></div></div>`;window._er=(pick,a,el)=>{const btns=GA().querySelectorAll('button');btns.forEach(b=>b.disabled=true);document.getElementById('whyBox').classList.remove('hidden');if(pick===a){el.classList.add('!border-green-500','bg-green-100');sc++;playSound('correct');scoreOk();}else{el.classList.add('!border-red-500','bg-red-100','shake');[...btns].forEach(b=>{if(b.textContent===it.right)b.classList.add('!border-green-500','bg-green-100');});playSound('wrong');}setTimeout(()=>{i++;q();},1400);};}q();}
+
+// 6. VELOCIDAD (oración vs pregunta)
+function gameSpeed(){let sc=0,time=30,timer;function q(){const it=SORT_Q[Math.floor(Math.random()*SORT_Q.length)];GA().querySelector('#spQ').innerHTML=`<p class="text-xl font-bold mb-4">"${it.t}"</p><div class="grid grid-cols-2 gap-3"><button onclick="window._sp('s','${it.type}')" class="py-4 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 font-bold">📝 Oración</button><button onclick="window._sp('q','${it.type}')" class="py-4 rounded-xl bg-blue-100 dark:bg-blue-900/40 font-bold">❓ Pregunta</button></div>`;}GA().innerHTML=`<div class="max-w-md mx-auto text-center"><div class="flex justify-between mb-3"><span class="font-bold text-red-500">⏱️ <span id="spTime">30</span>s</span><span class="font-bold">Puntos: <span id="spScore">0</span></span></div><div id="spQ" class="bg-orange-50 dark:bg-gray-800 rounded-2xl p-6"></div></div>`;window._sp=(pick,ans)=>{if(pick===ans){sc++;playSound('correct');scoreOk();}else{playSound('wrong');time=Math.max(0,time-2);}document.getElementById('spScore').textContent=sc;q();};timer=setInterval(()=>{time--;document.getElementById('spTime').textContent=time;if(time<=0){clearInterval(timer);addXP(sc*2);reward('⚡','¡Tiempo!',sc+' aciertos · +'+(sc*2)+' XP');}},1000);q();}
+
+/* ============================================================
+   QUIZ FINAL
+   ============================================================ */
+const EXAM_Q=[
+  {t:"'She works here.' → pregunta:",opts:["Works she here?","Does she work here?","Is she work here?"],a:1},
+  {t:"En una oración negativa, el auxiliar va...",opts:["Al principio","Después del sujeto","Al final"],a:1},
+  {t:"En una pregunta, el auxiliar va...",opts:["Al principio","En el medio","No se usa"],a:0},
+  {t:"'They play soccer.' → negativa:",opts:["They don't play soccer.","They doesn't play soccer.","Do they play soccer?"],a:0},
+  {t:"'He is happy.' → pregunta:",opts:["Does he happy?","Is he happy?","Do he is happy?"],a:1},
+  {t:"'You can swim.' → pregunta:",opts:["Do you can swim?","Can you swim?","You can swim?"],a:1},
+  {t:"¿Cuál es una PREGUNTA correcta?",opts:["Does she works?","Does she work?","She does work?"],a:1},
+  {t:"'We will travel.' → negativa:",opts:["We won't travel.","We don't will travel.","Will we travel?"],a:0},
+  {t:"'Has he finished?' → oración negativa:",opts:["He doesn't finished.","He hasn't finished.","He hasn't finish."],a:1},
+  {t:"¿Cuál NO usa do/does?",opts:["like","work","be (is/are)"],a:2},
+];
+function renderQuizHub(){document.getElementById('quizArea').innerHTML=`<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow text-center max-w-xl mx-auto"><div class="text-5xl mb-2">🏅</div><h3 class="text-xl font-bold mb-2">Examen: Oraciones vs Preguntas</h3><p class="text-gray-500 mb-4">10 preguntas · 60% para aprobar y obtener certificado.</p><button onclick="startExam()" class="bg-gradient-to-r from-amber-600 to-orange-500 text-white font-bold px-6 py-3 rounded-xl">▶️ Empezar</button></div>`;}
+function startExam(){const qs=rnd(EXAM_Q,10);let i=0,correct=0;const a=document.getElementById('quizArea');function show(){if(i>=qs.length){const pct=Math.round(correct/qs.length*100);const passed=pct>=60;a.innerHTML=`<div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center shadow max-w-xl mx-auto"><div class="text-6xl mb-3">${passed?'🏆':'📚'}</div><h3 class="text-2xl font-extrabold">${correct}/${qs.length} (${pct}%)</h3><p class="text-gray-500 mb-4">${passed?'¡Aprobado!':'Repasa y vuelve a intentar'}</p>${passed?`<button onclick="showCert()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold px-6 py-3 rounded-xl">📜 Certificado</button>`:''}<button onclick="renderQuizHub()" class="block mx-auto mt-3 text-amber-600 font-semibold">Volver</button></div>`;if(passed){addXP(50);if(!S.badges.includes('exam'))S.badges.push('exam');save();}return;}const it=qs[i];a.innerHTML=`<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow max-w-xl mx-auto"><div class="h-2 bg-gray-100 dark:bg-gray-700 rounded-full mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:${(i/qs.length)*100}%"></div></div><p class="font-semibold mb-4 text-lg">${i+1}. ${it.t}</p><div class="space-y-2">${it.opts.map((o,ix)=>`<button onclick="window._ex(${ix})" class="w-full text-left px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 hover:border-amber-400">${o}</button>`).join('')}</div></div>`;window._ex=(ix)=>{const btns=a.querySelectorAll('button');btns.forEach(b=>b.disabled=true);if(ix===it.a){btns[ix].classList.add('!border-green-500','bg-green-100');correct++;playSound('correct');}else{btns[ix].classList.add('!border-red-500','bg-red-100','shake');btns[it.a].classList.add('!border-green-500','bg-green-100');playSound('wrong');}setTimeout(()=>{i++;show();},800);};}show();}
+function showCert(){document.getElementById('quizArea').innerHTML=`<div class="bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-gray-800 dark:to-gray-800 border-8 border-double border-yellow-400 rounded-2xl p-8 text-center max-w-2xl mx-auto"><div class="text-6xl mb-2">📜</div><h2 class="text-2xl font-extrabold text-orange-600">Certificado</h2><p class="text-gray-500 mt-2">Otorgado a</p><p class="text-3xl font-extrabold my-2">${S.name}</p><p class="text-gray-600 dark:text-gray-300">Por dominar<br><b class="text-amber-600 text-xl">Auxiliares en Oraciones y Preguntas</b></p><div class="mt-4 flex justify-center gap-6 text-sm"><span>⭐ ${S.xp} XP</span><span>🎯 ${S.done} aciertos</span></div><p class="text-xs text-gray-400 mt-4">${new Date().toLocaleDateString('es')}</p><button onclick="renderQuizHub()" class="mt-4 text-amber-600 font-semibold">← Volver</button></div>`;}
+
+/* ============================================================
+   LOGROS / PERFIL
+   ============================================================ */
+const BADGES=[
+  {id:'d10',icon:'🎯',name:'Puntería',desc:'10 aciertos',check:()=>S.done>=10},
+  {id:'d30',icon:'🏹',name:'Experto',desc:'30 aciertos',check:()=>S.done>=30},
+  {id:'d60',icon:'👑',name:'Maestro',desc:'60 aciertos',check:()=>S.done>=60},
+  {id:'xp100',icon:'⭐',name:'Centenario',desc:'100 XP',check:()=>S.xp>=100},
+  {id:'s3',icon:'🔥',name:'Constante',desc:'Racha de 3 días',check:()=>S.streak>=3},
+  {id:'exam',icon:'🏅',name:'Examinado',desc:'Aprueba el examen',check:()=>S.badges.includes('exam')},
+];
+function checkBadges(){BADGES.forEach(b=>{if(b.check()&&!S.badges.includes(b.id)){S.badges.push(b.id);save();reward(b.icon,'¡Insignia!',b.name+': '+b.desc);}});}
+function renderAchievements(){document.getElementById('achievementsGrid').innerHTML=BADGES.map(b=>{const un=b.check();return `<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 text-center shadow ${un?'':'opacity-40 grayscale'}"><div class="text-5xl mb-2 ${un?'animate-bounce-slow':''}">${b.icon}</div><h3 class="font-bold">${b.name}</h3><p class="text-xs text-gray-500">${b.desc}</p><div class="mt-2 text-xs font-bold ${un?'text-green-500':'text-gray-400'}">${un?'✅ Desbloqueada':'🔒 Bloqueada'}</div></div>`;}).join('');}
+const AVATARS=['🦉','🐱','🐶','🦊','🐼','🐸','🦁','🐧','🐵','🦄'];
+function renderProfile(){document.getElementById('avatarDisplay').textContent=S.avatar;document.getElementById('nameInput').value=S.name;const l=getLevel();document.getElementById('profileLevelBadge').textContent=`Nivel ${l+1} · ${LEVELS[l][1]} ${LEVELS[l][2]}`;document.getElementById('pXp').textContent=S.xp;document.getElementById('pDone').textContent=S.done;document.getElementById('pBadges').textContent=S.badges.length;document.getElementById('avatarPicker').innerHTML=AVATARS.map(a=>`<button onclick="setAvatar('${a}')" class="text-3xl w-14 h-14 rounded-full ${S.avatar===a?'bg-amber-200 dark:bg-amber-800 ring-2 ring-amber-500':'bg-gray-100 dark:bg-gray-700'} hover:scale-110 transition">${a}</button>`).join('');}
+function setAvatar(a){S.avatar=a;save();renderProfile();}
+function saveName(){S.name=document.getElementById('nameInput').value||'Explorador';save();}
+function resetProgress(){if(confirm('¿Reiniciar todo el progreso?')){localStorage.removeItem('auxq_state');location.reload();}}
+
+/* INIT */
+refreshUI();renderDashboard();
+</script>
+</body>
+</html>
